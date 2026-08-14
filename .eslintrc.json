@@ -1,0 +1,18 @@
+{
+  "extends": ["next/core-web-vitals", "prettier"],
+  "rules": {
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/^#(?!fff|000)[0-9a-fA-F]{3,8}$/]",
+        "message": "No inline hex values — use a Tailwind theme token (navy/emerald/paper/ink) from tailwind.config.ts."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["components/3d/**", "lib/brand.ts", "scripts/**"],
+      "rules": { "no-restricted-syntax": "off" }
+    }
+  ]
+}

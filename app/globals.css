@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Glassmorphism tokens — locked values from the brand system.
+       Glass is an accent, not the site's texture: it appears only on the hero
+       copy panel, the scrolled nav, the Method feature-switcher, the trust
+       panel and the final CTA band. Service cards, the footer and general
+       content sections stay solid with thin hairlines. */
+    --glass-bg-on-navy: rgba(252, 254, 240, 0.06);
+    --glass-bg-on-paper: rgba(10, 28, 61, 0.04);
+    --glass-border: rgba(252, 254, 240, 0.14);
+    --glass-border-on-paper: rgba(10, 28, 61, 0.12);
+    --glass-blur: blur(18px);
+    --glass-highlight: linear-gradient(135deg, rgba(11, 143, 90, 0.1), transparent 60%);
+
+    /* Hairlines — used instead of heavy borders and drop shadows. */
+    --hairline-on-navy: rgba(252, 254, 240, 0.12);
+    --hairline-on-paper: rgba(10, 28, 61, 0.14);
+  }
+
+  html {
+    /* Lenis drives scrolling; native smooth would fight it. */
+    scroll-behavior: auto;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper font-sans text-body text-navy antialiased;
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-bold;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Visible emerald focus ring everywhere, on both light and dark surfaces. */
+  :focus-visible {
+    outline: 2px solid theme('colors.emerald.DEFAULT');
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* The custom cursor replaces the pointer only where one is actually shown. */
+  @media (pointer: fine) {
+    html.has-custom-cursor,
+    html.has-custom-cursor a,
+    html.has-custom-cursor button {
+      cursor: none;
+    }
+  }
+
+  ::selection {
+    background: theme('colors.emerald.DEFAULT');
+    color: theme('colors.paper');
+  }
+}
+
+@layer components {
+  /* Glass surface sitting on a navy background. */
+  .glass-on-navy {
+    background-color: var(--glass-bg-on-navy);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* Glass surface sitting on the paper background. */
+  .glass-on-paper {
+    background-color: var(--glass-bg-on-paper);
+    border: 1px solid var(--glass-border-on-paper);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* Emerald highlight, top-left only — never a full-surface glow. */
+  .glass-on-navy::before,
+  .glass-on-paper::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--glass-highlight);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  /* Notch-corner treatment echoing the mark's interlocking brackets — used
+     instead of a generic rounded-corner-plus-drop-shadow card. */
+  .notch-corner {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 1.5rem) 0,
+      100% 1.5rem,
+      100% 100%,
+      1.5rem 100%,
+      0 calc(100% - 1.5rem)
+    );
+  }
+
+  .hairline-t {
+    border-top: 1px solid var(--hairline-on-paper);
+  }
+
+  .hairline-t-navy {
+    border-top: 1px solid var(--hairline-on-navy);
+  }
+
+  /* Ambient background texture derived from the bracket-mark geometry.
+     Kept at or below 8% opacity — intentional brand texture, not decoration. */
+  .ambient-brackets {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%230A1C3D' stroke-width='8' stroke-linecap='butt' stroke-linejoin='round'%3E%3Cpath d='M76.9 75.2 L49.2 75.2 L49.2 131.4 L99.5 131.4 L99.5 105.8'/%3E%3Cpath d='M86.5 65.9 L86.5 49.2 L130.8 49.2 L130.8 98.5 L108.4 98.5'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    opacity: 0.05;
+  }
+
+  .ambient-brackets-on-navy {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23FCFEF0' stroke-width='8' stroke-linecap='butt' stroke-linejoin='round'%3E%3Cpath d='M76.9 75.2 L49.2 75.2 L49.2 131.4 L99.5 131.4 L99.5 105.8'/%3E%3Cpath d='M86.5 65.9 L86.5 49.2 L130.8 49.2 L130.8 98.5 L108.4 98.5'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    opacity: 0.07;
+  }
+
+  /* Horizontally scrollable mobile nav row — every link stays reachable
+     without a hamburger, kebab or off-canvas drawer at any breakpoint. */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer components {
+  /* Named `kicker`, not `text-kicker`: the latter is already the font-size
+     token this rule applies, and reusing the name creates a circular @apply. */
+  .kicker {
+    @apply font-display text-kicker font-medium uppercase;
+  }
+}
+
+/* Reduced motion: parallax, tilt and scroll-scrubbing are disabled in JS and
+   end states are snapped to. This strips any remaining CSS motion without
+   collapsing layout — transforms are reset, opacity reveals are not required. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-drift-x {
+    animation: none !important;
+  }
+}

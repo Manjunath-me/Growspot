@@ -1,0 +1,26 @@
+<!--
+  GrowSpot symbol — two offset interlocking brackets forming a "spot" in the
+  negative space between them.
+
+  Geometry measured directly from the brand master (LOGO Frame.png, 4908px) with
+  scripts/extract-mark-geometry.mjs, not traced by eye. Every number below is a
+  pixel measurement from that file, translated so the artwork's outer bounds
+  start at 0,0:
+
+    stroke width      280
+    navy   outer box  0,868 -> 2096,3019      (centreline arms below)
+    emerald outer box 1242,0 -> 2999,1923
+
+  Square stroke ends (butt) with rounded joins — that is what the master shows.
+  An earlier version of this file used round caps, which visibly thickened the
+  open arms and rounded the notch.
+
+  Colours sampled from the master: #0A1C3D and #0B8F5A, matching the brand
+  tokens exactly.
+-->
+<svg width="2999" height="3019" viewBox="0 0 2999 3019" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GrowSpot">
+  <g fill="none" stroke-width="280" stroke-linecap="butt" stroke-linejoin="round">
+    <path d="M 1063,1008 L 140,1008 L 140,2879 L 1816,2879 L 1816,2025" stroke="#0A1C3D"/>
+    <path d="M 1382,696 L 1382,140 L 2859,140 L 2859,1783 L 2112,1783" stroke="#0B8F5A"/>
+  </g>
+</svg>

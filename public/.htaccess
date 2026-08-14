@@ -1,0 +1,47 @@
+# GrowSpot — Apache/LiteSpeed config for Hostinger shared hosting.
+#
+# Upload this file alongside the contents of `out/` into public_html.
+# Nothing here is required for the site to work; it improves 404 handling,
+# caching and compression.
+
+# Serve the exported 404 page for unknown URLs.
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  # Content-hashed build assets never change — cache them hard.
+  <FilesMatch "\.(js|css|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # HTML must revalidate so a redeploy is picked up immediately.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+
+  # Images and icons: a week, revalidated.
+  <FilesMatch "\.(png|jpg|jpeg|svg|ico|webp)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml \
+    application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType image/svg+xml .svg
+</IfModule>
+
+# Force HTTPS once the custom domain and its SSL certificate are live.
+# Leave commented until the certificate is issued, or the site will fail to load.
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteCond %{HTTPS} off
+#   RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>

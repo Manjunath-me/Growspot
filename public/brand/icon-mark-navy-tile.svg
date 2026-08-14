@@ -1,0 +1,15 @@
+<!--
+  GrowSpot symbol on a rounded navy tile — social/OG avatar, browser tab tile and
+  app icons. Matches the supplied navy-background artwork: paper bracket, emerald
+  bracket, navy field.
+
+  The mark is inset to ~62% of the tile so it survives Android's maskable
+  circular crop. Same measured geometry as icon-mark.svg.
+-->
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GrowSpot">
+  <rect x="0" y="0" width="512" height="512" rx="90" ry="90" fill="#0A1C3D"/>
+  <g transform="translate(98.5, 97.5) scale(0.105)" fill="none" stroke-width="280" stroke-linecap="butt" stroke-linejoin="round">
+    <path d="M 1063,1008 L 140,1008 L 140,2879 L 1816,2879 L 1816,2025" stroke="#FCFEF0"/>
+    <path d="M 1382,696 L 1382,140 L 2859,140 L 2859,1783 L 2112,1783" stroke="#0B8F5A"/>
+  </g>
+</svg>
