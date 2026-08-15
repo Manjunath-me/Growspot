@@ -44,8 +44,15 @@ Copy `.env.example` to `.env.local`.
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Canonical origin. Drives `metadataBase`, canonical tags, `sitemap.xml`, `robots.txt` and JSON-LD. **No trailing slash.** |
+| `NEXT_PUBLIC_SITE_URL` | Canonical origin. Drives `metadataBase`, canonical tags, `sitemap.xml`, `robots.txt` and JSON-LD. Optional on Vercel — see below. |
 | `NEXT_PUBLIC_WEB3FORMS_KEY` | Contact-form access key. See below. |
+
+`NEXT_PUBLIC_SITE_URL` is normalised by `lib/site-url.ts`, so a missing protocol,
+trailing slash or stray whitespace are all accepted and none of them break the build.
+If it is unset, the resolver falls back to Vercel's own
+`NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL`, then `NEXT_PUBLIC_VERCEL_URL`, then
+`http://localhost:3000` — so a Vercel deploy produces correct canonicals with nothing
+configured. Set it explicitly to pin a domain, and always when deploying to Hostinger.
 
 `NEXT_PUBLIC_*` values are inlined at build time, so **changing either one requires a
 rebuild** — editing the uploaded files will not do it.
@@ -86,10 +93,10 @@ inside it is commented out; uncomment it only after the SSL certificate is issue
 
 ### Vercel / GitHub Pages (testing before a domain exists)
 
-Both serve the same static export. Set `NEXT_PUBLIC_SITE_URL` to the preview origin so
-canonical URLs and OG tags resolve. For GitHub Pages under a repo subpath you will also
-need `basePath` and `assetPrefix` in `next.config.js`; on Vercel or a root domain you do
-not.
+Both serve the same static export. On Vercel, import the repo and deploy — no
+environment variables are required, because the deployment domain is detected
+automatically. For GitHub Pages under a repo subpath you will also need `basePath` and
+`assetPrefix` in `next.config.js`; on Vercel or a root domain you do not.
 
 ---
 

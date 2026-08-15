@@ -2,12 +2,13 @@ import type { Metadata } from 'next';
 
 import { SITE } from '@/content/site';
 
+import { siteUrl } from './site-url';
+
 /**
- * Canonical origin for metadataBase. Falls back to localhost so `next build`
- * never fails on a missing env var — set NEXT_PUBLIC_SITE_URL in the build
- * environment for correct absolute URLs.
+ * Canonical origin for metadataBase. Resolved and normalised in lib/site-url.ts
+ * so a missing or malformed env var can never throw during the build.
  */
-export const siteUrl = SITE.url;
+export { siteUrl };
 
 export function absoluteUrl(pathname: string): string {
   return new URL(pathname, siteUrl).toString();

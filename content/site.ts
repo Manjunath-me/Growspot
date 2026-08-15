@@ -1,3 +1,5 @@
+import { siteUrl } from '@/lib/site-url';
+
 /**
  * Brand constants, navigation and contact details.
  *
@@ -21,11 +23,10 @@ export const SITE = {
     'GrowSpot helps service businesses turn their online presence into a structured enquiry system. We find where growth is leaking, strengthen the brand and website, activate the right channels, and track what actually produces qualified business opportunities.',
 
   /**
-   * Canonical origin. No custom domain is registered yet — set
-   * NEXT_PUBLIC_SITE_URL for whichever host is being tested (Vercel preview,
-   * GitHub Pages) and change it once when the real domain is connected.
+   * Canonical origin. No custom domain is registered yet — see lib/site-url.ts
+   * for how this is resolved and normalised.
    */
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, ''),
+  url: siteUrl,
 
   ogImage: '/og/og-default.png',
   locale: 'en_IN',
